@@ -1,0 +1,198 @@
+/* ── Reset & base ── */
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+:root {
+  --bg:       #07000f;
+  --rose:     #e8547a;
+  --blush:    #f4a0b8;
+  --soft:     rgba(255,200,220,0.55);
+  --faint:    rgba(255,200,220,0.25);
+  --serif:    'Cormorant Garamond', Georgia, serif;
+  --sans:     'Inter', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: #fff;
+  font-family: var(--sans);
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Background canvas ── */
+#bg {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Main layout ── */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 80px 28px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  text-align: center;
+}
+
+/* ── Eyebrow ── */
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ── Headline ── */
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(52px, 12vw, 80px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: #fff;
+  letter-spacing: -1px;
+}
+
+h1 em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--blush);
+}
+
+/* ── Verse ── */
+.verse {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 300;
+  color: var(--soft);
+  line-height: 1.7;
+}
+
+/* ── Heart sticker ── */
+.heart-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: none;
+}
+
+.tap-hint {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ── Words row ── */
+.words-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.dot { color: var(--rose); }
+
+/* ── Blockquote ── */
+blockquote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(18px, 3.5vw, 23px);
+  font-weight: 300;
+  color: rgba(255,230,240,0.8);
+  line-height: 1.85;
+  border-left: 1px solid var(--rose);
+  padding-left: 24px;
+  text-align: left;
+  max-width: 500px;
+  width: 100%;
+}
+
+/* ── Love letter ── */
+.letter {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,100,150,0.12);
+  border-radius: 20px;
+  padding: 40px 36px;
+  max-width: 520px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.letter p {
+  font-family: var(--serif);
+  font-size: clamp(17px, 3vw, 20px);
+  font-weight: 300;
+  color: rgba(255,220,235,0.85);
+  line-height: 1.95;
+}
+
+.letter-open {
+  font-style: italic;
+  font-size: clamp(20px, 3.5vw, 24px) !important;
+  color: var(--blush) !important;
+}
+
+.letter-close {
+  font-style: italic;
+  color: var(--blush) !important;
+  margin-top: 8px;
+}
+
+/* ── Button ── */
+button {
+  background: transparent;
+  border: 1px solid rgba(232,84,122,0.4);
+  color: var(--blush);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 16px 44px;
+  border-radius: 50px;
+  cursor: none;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+
+button:hover {
+  background: rgba(232,84,122,0.1);
+  border-color: var(--rose);
+  color: #fff;
+}
+
+/* ── Mobile touches ── */
+@media (pointer: coarse) {
+  body { cursor: auto; }
+  button { cursor: pointer; }
+  .heart-wrap { cursor: pointer; }
+}
+
+@media (max-width: 480px) {
+  main { padding: 60px 20px 80px; gap: 40px; }
+  .letter { padding: 28px 22px; }
+  blockquote { padding-left: 18px; }
+}
